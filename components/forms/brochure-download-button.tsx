@@ -11,12 +11,14 @@ export function BrochureDownloadButton({
   sourcePage,
   className,
   children,
+  documentName,
 }: {
   programmeName: string;
   fileUrl: string;
   sourcePage: string;
   className?: string;
   children: React.ReactNode;
+  documentName?: string; // when the file is not a brochure
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -80,9 +82,9 @@ export function BrochureDownloadButton({
 
             <form onSubmit={handleSubmit} className="grid gap-4 pt-2">
                 <div>
-                  <p className="text-lg font-semibold text-slate-950 dark:text-white">Download Brochure</p>
+                  <p className="text-lg font-semibold text-slate-950 dark:text-white">Download {documentName ?? "Brochure"}</p>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    {programmeName} — enter your details to get the full programme guide.
+                    {programmeName} — enter your details to get the {documentName ?? "full programme guide"}.
                   </p>
                 </div>
                 <input
@@ -120,7 +122,7 @@ export function BrochureDownloadButton({
                   disabled={submitting}
                   className="h-12 rounded-[8px] bg-[#1E40FF] text-sm font-semibold text-white transition disabled:opacity-60"
                 >
-                  {submitting ? "Submitting…" : "Get my brochure"}
+                  {submitting ? "Submitting…" : `Get my ${documentName?.toLowerCase() ?? "brochure"}`}
                 </button>
               </form>
           </div>

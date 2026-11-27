@@ -50,6 +50,11 @@ export const navGroups = [
       { label: "LSMT DBA", href: "/doctoral-programs/dba/lsmt", description: "London-based research-driven DBA programme." },
       { label: "EIMT DBA", href: "/doctoral-programs/dba/eimt", description: "Swiss innovation-focused DBA for executives." },
       { label: "Birchwood University DBA", href: "/doctoral-programs/dba/birchwood", description: "Accelerated 2-year US executive DBA." },
+      { label: "Florida Coastal University DBA", href: "/doctoral-programs/dba/florida-coastal-university", description: "100% online DBA with four specialisations." },
+      { label: "Florida Coastal University DCS", href: "/doctoral-programs/dcs/florida-coastal-university", description: "Online Doctor of Computer Science with four specialisations." },
+      { label: "Florida Coastal University Ed.D.", href: "/doctoral-programs/edd/florida-coastal-university", description: "Online doctorate in education leadership." },
+      { label: "Sabal University DBA", href: "/doctoral-programs/dba/sabal-university", description: "Online DBA in English or Spanish." },
+      { label: "Sabal University Ed.D.", href: "/doctoral-programs/edd/sabal-university", description: "Online doctorate in educational leadership." },
       { label: "Doctor of Philosophy", href: "/doctoral-programs/phd", description: "Research-oriented academic advancement guidance." },
       { label: "Kennedy University PhD", href: "/doctoral-programs/phd/kennedy-university", description: "Prestigious research doctorate from Kennedy University." },
       { label: "Dunster Business School PhD", href: "/doctoral-programs/phd/dunster-business-school", description: "Swiss research doctorate with global recognition." },
@@ -464,6 +469,24 @@ export const universitiesExtended = [
     note: "Prestigious London institution specialising in executive recognition and honorary awards for distinguished professionals and leaders.",
     pathways: ["Honorary Doctorate"],
     href: "/honorary-recognition/lsbs",
+  },
+  {
+    name: "Florida Coastal University",
+    country: "United States",
+    logo: "/images/site/university/florida-coastal.webp",
+    logoBg: "light" as const,
+    note: "Online institution based in Jacksonville, Florida, provisionally licensed by the Florida Commission for Independent Education to offer bachelor's, master's and doctoral programmes.",
+    pathways: ["DBA", "DCS", "Ed.D."],
+    href: "/doctoral-programs/dba/florida-coastal-university",
+  },
+  {
+    name: "Sabal University",
+    country: "United States",
+    logo: "/images/site/university/sabal.webp",
+    logoBg: "dark" as const,
+    note: "Private institution in Doral, Florida, licensed by the Florida Commission for Independent Education, with programmes spanning business administration, education and information systems.",
+    pathways: ["DBA", "Ed.D."],
+    href: "/doctoral-programs/dba/sabal-university",
   },
   {
     name: "IIIT-Bangalore & IIM Udaipur",
@@ -1092,7 +1115,7 @@ export const topNav: NavEntry[] = [
     type: "mega",
     label: "Doctoral",
     href: "/doctoral-programs",
-    summary: "Doctoral pathways and honorary recognition from globally accredited institutions.",
+    summary: "Doctoral pathways and honorary recognition.",
     groups: [
       {
         label: "DBA",
@@ -1102,6 +1125,16 @@ export const topNav: NavEntry[] = [
           { label: "LSMT DBA", href: "/doctoral-programs/dba/lsmt", description: "London-based research-driven DBA programme." },
           { label: "EIMT DBA", href: "/doctoral-programs/dba/eimt", description: "Swiss innovation-focused DBA for executives." },
           { label: "Birchwood DBA", href: "/doctoral-programs/dba/birchwood", description: "Accelerated 2-year US executive DBA." },
+          { label: "Florida Coastal University DBA", href: "/doctoral-programs/dba/florida-coastal-university", description: "100% online DBA with four specialisations." },
+          { label: "Sabal University DBA", href: "/doctoral-programs/dba/sabal-university", description: "Online DBA in English or Spanish." },
+        ],
+      },
+      {
+        label: "DCS & Ed.D.",
+        items: [
+          { label: "Florida Coastal University DCS", href: "/doctoral-programs/dcs/florida-coastal-university", description: "Online Doctor of Computer Science with four specialisations." },
+          { label: "Florida Coastal University Ed.D.", href: "/doctoral-programs/edd/florida-coastal-university", description: "Online doctorate in education leadership." },
+          { label: "Sabal University Ed.D.", href: "/doctoral-programs/edd/sabal-university", description: "Online doctorate in educational leadership." },
         ],
       },
       {
@@ -1575,7 +1608,7 @@ export const dbaFAQsExpanded = [
   },
   {
     question: 'Are DBA qualifications internationally recognized?',
-    answer: 'Yes. AcdyOn works exclusively with globally accredited universities holding AACSB, ASIC, EQUIS, and ACBSP accreditations. These qualifications are recognized across 150+ countries and accepted for academic and professional positions worldwide. Your DBA will be recognized in Europe, Asia, Americas, and beyond.',
+    answer: 'Florida Coastal University is Provisionally Licensed by the Florida Commission for Independent Education (CIE). SABAL University is licensed by the Florida Commission for Independent Education, Florida Department of Education, License #11494.',
   },
   {
     question: 'What research will I conduct during my DBA?',

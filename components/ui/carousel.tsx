@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -13,16 +12,12 @@ type CarouselProps = {
 };
 
 /**
- * Sliding-tray carousel: one card at a time on mobile, three on md+.
- * Each arrow click shifts the window by exactly one card — the leftmost card
- * exits, the rest shift over, and one new card enters — rather than swapping
- * whole pages. Cards keep a stable key across the shift (page + slot, not
- * modded), so framer-motion's layout animation handles the reflow and
- * popLayout lets the exiting card leave without blocking that reflow.
+ * Sliding-track carousel: one card at a time on mobile, three on md+.
+ * Each arrow click slides the track by one card; both ends rewind.
  */
 export function Carousel({ items, variant = "light", className }: CarouselProps) {
   const total = items.length;
-  const [page, setPage] = useState(0); // unbounded logical index; mod only at render time
+  const [page, setPage] = useState(0);
 
   const [visibleCount, setVisibleCount] = useState(1);
   useEffect(() => {
@@ -33,10 +28,10 @@ export function Carousel({ items, variant = "light", className }: CarouselProps)
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const paginate = (dir: number) => setPage((p) => p + dir);
-  const goToPage = (i: number) => setPage(i);
+  const lastPage = Math.max(total - visibleCount, 0);
+  const start = Math.min(page, lastPage); // resize can leave page past the end
+  const paginate = (dir: number) => setPage((start + dir + lastPage + 1) % (lastPage + 1));
 
-  const activeDot = ((page % total) + total) % total;
   const showControls = total > visibleCount;
 
   const accent = variant === "dark" ? "#D4AF37" : "#1E40FF";
@@ -49,25 +44,21 @@ export function Carousel({ items, variant = "light", className }: CarouselProps)
     <div className={cn("relative", className)}>
       {/* Carousel viewport */}
       <div className="overflow-hidden">
-        <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${visibleCount}, minmax(0, 1fr))` }}>
-          <AnimatePresence initial={false} mode="popLayout">
-            {Array.from({ length: visibleCount }, (_, slot) => {
-              const idx = page + slot;
-              const item = items[((idx % total) + total) % total];
-              return (
-                <motion.div
-                  key={idx}
-                  layout
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -40 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                >
-                  {item}
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+        <div
+          className="flex gap-6 transition-transform duration-500 ease-out motion-reduce:transition-none"
+          style={{ transform: `translateX(calc(${-start} * (100% + 1.5rem) / ${visibleCount}))` }}
+        >
+          {items.map((item, i) => (
+            <div
+              key={i}
+              className="min-w-0 shrink-0"
+              style={{ flexBasis: `calc((100% - ${(visibleCount - 1) * 1.5}rem) / ${visibleCount})` }}
+              // off-screen cards must not take focus, or the browser scrolls the track out of line
+              inert={i < start || i >= start + visibleCount}
+            >
+              {item}
+            </div>
+          ))}
         </div>
       </div>
 
@@ -87,7 +78,7 @@ export function Carousel({ items, variant = "light", className }: CarouselProps)
               <ChevronLeft className="h-5 w-5" />
             </button>
             <span className="text-sm font-medium tabular-nums" style={{ color: accent }}>
-              {activeDot + 1} / {total}
+              {visibleCount > 1 ? `${start + 1}–${start + visibleCount}` : start + 1} / {total}
             </span>
             <button
               type="button"
@@ -102,23 +93,26 @@ export function Carousel({ items, variant = "light", className }: CarouselProps)
             </button>
           </div>
 
-          <div className="flex gap-2" role="tablist" aria-label="Carousel position">
-            {Array.from({ length: total }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                aria-selected={i === activeDot}
-                aria-label={`Go to slide ${i + 1}`}
-                onClick={() => goToPage(i)}
-                className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  i === activeDot ? "w-6" : "w-2",
-                  i === activeDot ? "" : dotInactive
-                )}
-                style={i === activeDot ? { backgroundColor: accent } : undefined}
-              />
-            ))}
+          {/* One dot per card; every card on screen is lit */}
+          <div className="flex max-w-full flex-wrap justify-center gap-2" role="group" aria-label="Carousel position">
+            {items.map((_, i) => {
+              const active = i >= start && i < start + visibleCount;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  aria-current={active}
+                  aria-label={`Go to card ${i + 1}`}
+                  onClick={() => setPage(Math.min(i, lastPage))}
+                  className={cn(
+                    "h-2 rounded-full transition-all duration-300",
+                    active ? "w-6" : "w-2",
+                    active ? "" : dotInactive
+                  )}
+                  style={active ? { backgroundColor: accent } : undefined}
+                />
+              );
+            })}
           </div>
         </div>
       )}

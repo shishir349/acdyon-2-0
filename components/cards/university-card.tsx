@@ -9,15 +9,23 @@ type UniversityCardProps = {
   note: string;
   verification?: string;
   logo?: string;
+  /** Fixed strip colour for logos that only read on light or on dark */
+  logoBg?: "light" | "dark";
   pathways?: string[];
   href?: string;
   className?: string;
 };
 
-export function UniversityCard({ name, country, note, logo, pathways, href, className }: UniversityCardProps) {
+export function UniversityCard({ name, country, note, logo, logoBg, pathways, href, className }: UniversityCardProps) {
   return (
     <article className={cn("flex flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D4AF37]/50 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950", className)}>
-      <div className="flex h-24 items-center justify-center border-b border-slate-100 bg-[#F8FAFC] px-8 dark:border-slate-800 dark:bg-slate-900/60">
+      <div
+        className={cn(
+          "flex h-24 items-center justify-center border-b border-slate-100 bg-[#F8FAFC] px-8 dark:border-slate-800 dark:bg-slate-900/60",
+          logoBg === "light" && "dark:bg-white",
+          logoBg === "dark" && "bg-slate-950 dark:bg-slate-950",
+        )}
+      >
         {logo ? (
           <div className="relative h-12 w-full max-w-[180px]">
             <Image src={logo} alt={name} fill className="object-contain" unoptimized />
